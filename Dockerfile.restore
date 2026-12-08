@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 
 # pg_dump refuses to dump a server newer than itself, so the client major must
 # be >= the servers being backed up (PostgreSQL 18 today). Pin it explicitly:
