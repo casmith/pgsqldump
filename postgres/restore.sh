@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
-. /common.sh
+. /usr/local/lib/deuce/lib/common.sh
 
 FILE=${FILE:-${PGSQL_ENV_RESTORE_FILE:-}}
 FLAGS=${FLAGS:-}
@@ -16,7 +16,7 @@ connection=(--username="${DB_USER}" --host="${DB_HOST}" --dbname="${DB_NAME}")
 # Directory-format dumps are read by pg_restore directly.
 if [[ -d ${FILE} ]]; then
   # shellcheck disable=SC2086
-  exec pg_restore ${FLAGS} "${connection[@]}" "${FILE}"
+  exec pg_restore ${FLAGS} "${connection[@]}" "$@" "${FILE}"
 fi
 
 reader="cat"
@@ -33,11 +33,11 @@ case ${magic} in
   PGDMP* | toc.dat)
     if [[ ${FILE} == *.gz ]]; then
       # shellcheck disable=SC2086
-      gzip -dc "${FILE}" | pg_restore ${FLAGS} "${connection[@]}"
+      gzip -dc "${FILE}" | pg_restore ${FLAGS} "${connection[@]}" "$@"
     else
       # By path, not stdin: parallel restore (-j) needs a seekable file.
       # shellcheck disable=SC2086
-      pg_restore ${FLAGS} "${connection[@]}" "${FILE}"
+      pg_restore ${FLAGS} "${connection[@]}" "$@" "${FILE}"
     fi
     ;;
   '')
@@ -46,6 +46,6 @@ case ${magic} in
     ;;
   *)
     # shellcheck disable=SC2086
-    ${reader} "${FILE}" | psql --no-psqlrc --quiet --set=ON_ERROR_STOP=1 ${FLAGS} "${connection[@]}"
+    ${reader} "${FILE}" | psql --no-psqlrc --quiet --set=ON_ERROR_STOP=1 ${FLAGS} "${connection[@]}" "$@"
     ;;
 esac

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
-. /common.sh
+. /usr/local/lib/deuce/lib/common.sh
 
 FILE=${FILE:-${MYSQL_ENV_RESTORE_FILE:-}}
 FLAGS=${FLAGS:-}
@@ -21,4 +21,4 @@ read_dump() {
 
 # DB_NAME is optional: ALL_DATABASES dumps select their own database.
 # shellcheck disable=SC2086
-read_dump | mariadb ${FLAGS} --user="${DB_USER}" --host="${DB_HOST}" ${DB_NAME:+"${DB_NAME}"}
+read_dump | mariadb ${FLAGS} --user="${DB_USER}" --host="${DB_HOST}" "$@" ${DB_NAME:+"${DB_NAME}"}

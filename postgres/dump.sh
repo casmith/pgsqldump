@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
-. /common.sh
+. /usr/local/lib/deuce/lib/common.sh
 
 FLAGS=${FLAGS:-}
 OUT_DIR=${OUT_DIR:-/pgsqldump}

@@ -3,9 +3,7 @@ updates:
   # Alpine base image. Conventional "fix" prefix so get-next-version cuts a
   # patch release and the rebuilt image actually gets published.
   - package-ecosystem: docker
-    directories:
-      - /postgres
-      - /mysql
+    directory: /
     schedule:
       interval: weekly
     commit-message:
