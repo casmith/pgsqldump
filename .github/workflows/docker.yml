@@ -56,20 +56,39 @@ jobs:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-    - name: Build and push dump
+    - name: Build and push pgsqldump
       uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
       with:
         push: ${{ steps.publish.outputs.enabled == 'true' }}
         tags: casmith/pgsqldump:${{ steps.version.outputs.version }},casmith/pgsqldump:latest
         platforms: linux/amd64,linux/arm64
+        file: postgres/Dockerfile
 
-    - name: Build and push restore
+    - name: Build and push pgsqlrestore
       uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
       with:
         push: ${{ steps.publish.outputs.enabled == 'true' }}
         tags: casmith/pgsqlrestore:${{ steps.version.outputs.version }},casmith/pgsqlrestore:latest
         platforms: linux/amd64,linux/arm64
-        file: Dockerfile.restore
+        file: postgres/Dockerfile.restore
+
+    # Versioned tags only. `latest` is deliberately not moved for the MySQL
+    # images, so a release never reaches a consumer that has not opted into it.
+    - name: Build and push mysqldump
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        push: ${{ steps.publish.outputs.enabled == 'true' }}
+        tags: casmith/mysqldump:${{ steps.version.outputs.version }}
+        platforms: linux/amd64,linux/arm64
+        file: mysql/Dockerfile
+
+    - name: Build and push mysqlrestore
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        push: ${{ steps.publish.outputs.enabled == 'true' }}
+        tags: casmith/mysqlrestore:${{ steps.version.outputs.version }}
+        platforms: linux/amd64,linux/arm64
+        file: mysql/Dockerfile.restore
 
     - name: Tag release
       if: steps.publish.outputs.enabled == 'true'

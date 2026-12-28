@@ -7,5 +7,5 @@ ARG PG_MAJOR=18
 
 RUN apk add --no-cache "postgresql${PG_MAJOR}-client" bash
 
-COPY dump.sh /
+COPY lib/common.sh postgres/dump.sh /
 ENTRYPOINT ["/dump.sh"]

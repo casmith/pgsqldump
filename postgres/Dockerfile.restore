@@ -7,5 +7,5 @@ ARG PG_MAJOR=18
 
 RUN apk add --no-cache "postgresql${PG_MAJOR}-client" bash
 
-COPY restore.sh /
+COPY lib/common.sh postgres/restore.sh /
 ENTRYPOINT ["/restore.sh"]
