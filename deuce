@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: deuce <command> <engine> [client args...]
+
+Commands:
+  dump      back up a database
+  unflush   bring a dump back (alias: restore)
+
+Engines:
+  postgres
+  mysql     MySQL and MariaDB
+
+Settings come from environment variables; see the README.
+USAGE
+}
+
+fail() {
+  echo "$1" >&2
+  usage >&2
+  exit 1
+}
+
+case ${1:-} in
+  dump) script=dump.sh ;;
+  unflush | restore) script=restore.sh ;;
+  help | -h | --help)
+    usage
+    exit 0
+    ;;
+  '') fail "Missing command" ;;
+  *) fail "Unknown command: $1" ;;
+esac
+
+case ${2:-} in
+  postgres | mysql) engine=$2 ;;
+  '') fail "Missing engine" ;;
+  *) fail "Unknown engine: $2" ;;
+esac
+
+shift 2
+exec "/usr/local/lib/deuce/${engine}/${script}" "$@"
