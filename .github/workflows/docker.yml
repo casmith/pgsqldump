@@ -31,7 +31,7 @@ jobs:
 
     - name: Get next version
       id: version
-      uses: thenativeweb/get-next-version@26d316a30a21decfff832722866808662b844a71 # 2.8.4
+      uses: thenativeweb/get-next-version@b49b6e885a936e81dd796d33dd09fda9b4522722 # 2.8.5
       with:
         prefix: 'v'
 
